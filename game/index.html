@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Hollow — a survival game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud">
+    <div id="vitals">
+      <div class="bar-row"><span class="bar-label">❤ Health</span>
+        <div class="bar"><div id="hp-fill" class="fill hp"></div></div>
+        <span id="hp-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">🍖 Hunger</span>
+        <div class="bar"><div id="hunger-fill" class="fill hunger"></div></div>
+        <span id="hunger-num" class="bar-num">100</span></div>
+    </div>
+    <div id="clock">
+      <div id="day-label">Day 1</div>
+      <div id="time-label">☀ Morning</div>
+    </div>
+  </div>
+
+  <div id="inventory"></div>
+
+  <div id="build-menu">
+    <button data-build="campfire" title="Campfire — 5 wood, 3 stone [1]">🔥 Campfire<br><small>5🪵 3🪨 [1]</small></button>
+    <button data-build="shelter" title="Shelter — 8 wood, 4 stone [2]">🏕 Shelter<br><small>8🪵 4🪨 [2]</small></button>
+    <button data-build="wall" title="Log wall — 4 wood [3]">🪵 Wall<br><small>4🪵 [3]</small></button>
+    <button data-build="torch" title="Torch — 2 wood, 1 berry [4]">🕯 Torch<br><small>2🪵 1🫐 [4]</small></button>
+  </div>
+
+  <div id="toast"></div>
+  <div id="hint">WASD / arrows — move &nbsp;·&nbsp; E / click — gather &nbsp;·&nbsp; 1–4 — build &nbsp;·&nbsp; Q — eat berry &nbsp;·&nbsp; Space / click wolf — swing torch</div>
+
+  <div id="start-screen">
+    <h1>🔥 Ember Hollow</h1>
+    <p>A lone survivor in a small forested hollow at the edge of an ashen valley.</p>
+    <p>Gather wood, stone and berries by day. Build a campfire and a shelter before dark —
+       grey wolves prowl the hollow at night. Eat to stay alive. Survive as many days as you can.</p>
+    <button id="start-btn">Enter the Hollow</button>
+    <p class="controls">WASD / arrows move · E or click gather · 1–4 build · Q eat berry · Space swing torch</p>
+  </div>
+
+  <div id="game-over" hidden>
+    <h1>The hollow claims another…</h1>
+    <p id="over-text">You survived 1 day.</p>
+    <button id="restart-btn">Try again (R)</button>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
